@@ -23,10 +23,16 @@ struct CodeBreakerView: View {
 
         }
         .padding()
+        Button("Reset"){
+            game.Reset()
+        }
+        .font(.system(size: 40))
+        .minimumScaleFactor(0.5)
     }
     var guessButton: some View{
         Button("Guess"){
             withAnimation {
+                
                 game.attemptGuess()
             }
         }
@@ -39,7 +45,7 @@ struct CodeBreakerView: View {
             ForEach(code.pegs.indices,id: \.self){ index in
                 RoundedRectangle(cornerRadius: 10)
                     .overlay{
-                        if code.pegs[index] == Code.missing{
+                        if code.pegs[index] == Code.missingpegs{
                             RoundedRectangle(cornerRadius: 10).strokeBorder(Color.gray)
                         }
                     }
@@ -53,11 +59,14 @@ struct CodeBreakerView: View {
                     }
                 
             }
-            MatchMarkers(matches:code.matches)
-                .overlay{
+            Rectangle().foregroundStyle(Color.clear).aspectRatio(1,contentMode: .fit).overlay{
+                if let matches = code.matches{
+                MatchMarkers(matches: matches)
+            }else{
                 if code.kind == .guess{
                     guessButton
                 }
+            }
             }
             // we need to get this work
             /*
